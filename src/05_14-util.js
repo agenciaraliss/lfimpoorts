@@ -1,5 +1,6 @@
 /* LF Impoorts | módulo 14-util */
 (function(){
+LF.volumeSort=function(a,b){var ml=function(s){var m=String(s||'').match(/(\d+(?:[.,]\d+)?)\s*ml\b/i);return m?parseFloat(m[1].replace(',','.')):Infinity};return ml(a)-ml(b)};
 LF.cleanName=function(n){var t=String(n||'');var r={tags:[],badges:[]};if(/\bdecant\b/i.test(t))r.tags.push('Decant');if(/miniatura/i.test(t))r.tags.push('Miniatura');if(/lan[çc]amento/i.test(t))r.badges.push('Lançamento');if(/pr[ée][\s-]?venda/i.test(t))r.badges.push('Pré-venda');
  t=t.replace(/\(\s*decant\s*\)/ig,'').replace(/^\s*decant\s+/i,'').replace(/^\s*decant(?=[A-ZÀ-Ú0-9])/,'').replace(/\s+decant\s*$/i,'').replace(/lan[çc]amento\s*(\d{4})?/ig,'').replace(/pr[ée][\s-]?venda/ig,'').replace(/\(\s*\)/g,'').replace(/\s*[-–|]\s*$/,'').replace(/\s{2,}/g,' ').trim();r.name=t;return r};
 LF.add('adbar',function(){var a=LF.$('.js-adbar');if(!a||a.dataset.lf)return;a.dataset.lf=1;
