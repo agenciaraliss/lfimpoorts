@@ -89,7 +89,7 @@ LF.buyFromCard=function(button,card,link){
   if(!product||!/^\d+$/.test(product.value)||!carrier||nativeForm.querySelector('[name*="captcha"],.g-recaptcha,.cf-turnstile'))throw new Error('product');
   var action=new URL(nativeForm.getAttribute('action')||'/comprar/',url.href);
   if(action.origin!==location.origin)throw new Error('action');
-  var variants=JSON.parse(carrier.getAttribute('data-variants')||'[]').filter(function(v){return v.is_visible!==false});
+  var variants=JSON.parse(carrier.getAttribute('data-variants')||'[]').filter(function(v){return v.is_visible!==false}).sort(function(a,b){return LF.volumeSort(a.option0,b.option0)});
   if(!variants.length)throw new Error('variants');
   var title=(doc.querySelector('.js-product-name,h1')||{}).textContent||card.textContent;
   var decant=/\bdecants?\b/i.test(title+' '+decodeURIComponent(url.pathname).replace(/[-_/]/g,' '));
