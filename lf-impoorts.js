@@ -1,13 +1,15 @@
 /* LF Impoorts — layout personalizado (Nuvemshop / tema Recife)
    Agência Raliss · Sites com a Lari */
 (function(){
+// Nuvemshop Wallet also declares window.LF; keep the layout reference private.
+var LF=window.LF;
 var show=function(){document.documentElement.classList.add("lf-ready")};
 var boot=function(){
 try{
 /* ---- 00-core ---- */
 try{(function(){
 if(window.LF&&window.LF.__booted)return;
-var LF=window.LF={};LF.__booted=true;
+LF=window.LF={};LF.__booted=true;
 LF.HF="Marcellus, serif";LF.BF="'Libre Franklin', sans-serif";
 LF.$=function(s,r){return (r||document).querySelector(s)};
 LF.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
