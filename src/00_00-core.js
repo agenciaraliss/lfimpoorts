@@ -1,7 +1,7 @@
 /* LF Impoorts | módulo 00-core */
 (function(){
 if(window.LF&&window.LF.__booted)return;
-var LF=window.LF={};LF.__booted=true;
+LF=window.LF={};LF.__booted=true;
 LF.HF="Marcellus, serif";LF.BF="'Libre Franklin', sans-serif";
 LF.$=function(s,r){return (r||document).querySelector(s)};
 LF.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
