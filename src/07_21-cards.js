@@ -1,4 +1,4 @@
-/* LF Impoorts | mÃ³dulo 21-cards */
+/* LF Impoorts | módulo 21-cards */
 (function(){
 
 /* Start featured photos before their cards enter the viewport. Keep the
@@ -41,12 +41,12 @@ LF.cardify=function(root){LF.$$('.js-item-product',root||document).forEach(funct
  var nm=c.querySelector('.js-item-name');if(nm){var r=LF.cleanName(nm.textContent);nm.innerHTML=(r.tags[0]?'<small class="lf-tag">'+r.tags[0]+'</small>':'')+'<span class="lf-nm">'+LF.esc(r.name)+'</span>';var imc=c.querySelector('.js-product-item-image-container-private, .item-image');if(imc&&r.badges.length&&!imc.querySelector('.lf-badge'))imc.insertAdjacentHTML('beforeend','<span class="lf-badge">'+r.badges[0]+'</span>')}
  var pd=c.querySelector('.js-payment-discount-price-product-container');
  if(pd&&!/display:\s*none/.test(pd.getAttribute('style')||'')&&pd.textContent.trim()){c.classList.add('lf-haspix');LF.$$('span',pd).forEach(function(s){var t=s.textContent.trim().toLowerCase();if(t==='com')s.classList.add('lf-com');if(t==='pix'){s.classList.add('lf-pixw');s.textContent='no Pix'}})}
- var pr=c.querySelector('.js-price-display');if(pr&&c.classList.contains('lf-haspix')&&!c.querySelector('.lf-nc'))pr.insertAdjacentHTML('afterend','<em class="lf-nc">no cartÃ£o</em>');
+ var pr=c.querySelector('.js-price-display');if(pr&&c.classList.contains('lf-haspix')&&!c.querySelector('.lf-nc'))pr.insertAdjacentHTML('afterend','<em class="lf-nc">no cartão</em>');
  var st=c.querySelector('.js-stock-label');var out=st&&/esgotad/i.test(st.textContent)&&!/display:\s*none/.test(st.getAttribute('style')||'');
  LF.$$('.item-actions, .js-quickshop-modal-open, .js-addtocart',c).forEach(function(b){b.classList.add('lf-hid')});
  var bw=document.createElement('div');bw.className='lf-buyw';
  var link=(c.querySelector('a.item-link')||c.querySelector('a[href*="/produtos/"]'));
- if(out){c.classList.add('lf-out');var n=(nm&&nm.querySelector('.lf-nm'))?nm.querySelector('.lf-nm').textContent:'';var im=c.querySelector('.js-product-item-image-container-private, .item-image');if(im&&!im.querySelector('.lf-veil'))im.insertAdjacentHTML('beforeend','<div class="lf-veil"><span class="a">Esgotado</span><span class="b">Te avisamos quando voltar</span></div>');var wl=LF.waLink('OlÃ¡! Quero ser avisada quando o '+n+' voltar ao estoque ðŸ¤');bw.innerHTML='<a class="lf-buy lf-notify" href="'+(wl||(link?link.getAttribute('href'):'#'))+'" target="_blank" rel="noopener">'+LF.ico.bell+'<span>Avise-me quando chegar</span></a>'}
+ if(out){c.classList.add('lf-out');var n=(nm&&nm.querySelector('.lf-nm'))?nm.querySelector('.lf-nm').textContent:'';var im=c.querySelector('.js-product-item-image-container-private, .item-image');if(im&&!im.querySelector('.lf-veil'))im.insertAdjacentHTML('beforeend','<div class="lf-veil"><span class="a">Esgotado</span><span class="b">Te avisamos quando voltar</span></div>');var wl=LF.waLink('Olá! Quero ser avisada quando o '+n+' voltar ao estoque 🤍');bw.innerHTML='<a class="lf-buy lf-notify" href="'+(wl||(link?link.getAttribute('href'):'#'))+'" target="_blank" rel="noopener">'+LF.ico.bell+'<span>Avise-me quando chegar</span></a>'}
  else{bw.innerHTML='<button type="button" class="lf-buy">'+LF.ico.bag+'<span>'+(pr&&pr.textContent.trim()?'Comprar':'Ver detalhes')+'</span></button>'}
  desc.appendChild(bw)});LF.syncMobileRows()};
 /* Read current variants from the product page, then submit the store's own
@@ -58,7 +58,7 @@ LF.buyFromCard=function(button,card,link){
  if(url.origin!==location.origin||/^Ver detalhes$/i.test(button.textContent.trim())){location.href=url.href;return}
  cardBuyBusy=true;
  var label=button.querySelector('span'),oldLabel=label&&label.textContent;
- button.disabled=true;button.setAttribute('aria-busy','true');if(label)label.textContent='Carregandoâ€¦';
+ button.disabled=true;button.setAttribute('aria-busy','true');if(label)label.textContent='Carregando…';
  var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},12000),dialog=null,submitting=false,purchaseForm=null;
  function resume(e){if(!e.persisted)return;submitting=false;if(purchaseForm)purchaseForm.remove();if(dialog&&dialog.open)dialog.close();else unlock()}
  window.addEventListener('pageshow',resume);
@@ -76,8 +76,8 @@ LF.buyFromCard=function(button,card,link){
   dialog.showModal();return dialog;
  }
  function fail(){
-  var d=modal('NÃ£o foi possÃ­vel carregar este produto');
-  d.querySelector('.lf-cp-content').innerHTML='<p role="alert">Tente novamente ou veja as opÃ§Ãµes na pÃ¡gina do produto.</p><a class="lf-cp-details" href="'+LF.esc(url.href)+'">Ver produto</a>';
+  var d=modal('Não foi possível carregar este produto');
+  d.querySelector('.lf-cp-content').innerHTML='<p role="alert">Tente novamente ou veja as opções na página do produto.</p><a class="lf-cp-details" href="'+LF.esc(url.href)+'">Ver produto</a>';
   submitting=false;
  }
  fetch(url.href,{credentials:'same-origin',cache:'no-store',signal:controller.signal}).then(function(response){
@@ -94,7 +94,7 @@ LF.buyFromCard=function(button,card,link){
   var title=(doc.querySelector('.js-product-name,h1')||{}).textContent||card.textContent;
   var decant=/\bdecants?\b/i.test(title+' '+decodeURIComponent(url.pathname).replace(/[-_/]/g,' '));
   var available=function(v){return String(v.product_id)===product.value&&!!v.available&&(v.stock==null||Number(v.stock)>0)&&!v.contact&&v.price_number!=null};
-  var variantLabel=function(v){return [v.option0,v.option1,v.option2].filter(function(x){return x!=null&&String(x).trim()}).join(' / ')||'Ãšnica opÃ§Ã£o'};
+  var variantLabel=function(v){return [v.option0,v.option1,v.option2].filter(function(x){return x!=null&&String(x).trim()}).join(' / ')||'Única opção'};
   function submit(variant){
    if(submitting||!available(variant))return;
    submitting=true;
@@ -106,20 +106,20 @@ LF.buyFromCard=function(button,card,link){
    [0,1,2].forEach(function(i){if(variant['option'+i]!=null)field('variation['+i+']',variant['option'+i])});
    field('variant_id',variant.id);field('quantity','1');
    var submitter=document.createElement('button');submitter.type='submit';form.appendChild(submitter);document.body.appendChild(form);
-   if(dialog){dialog.querySelectorAll('button').forEach(function(b){b.disabled=true});dialog.querySelector('.lf-cp-add').textContent='Adicionandoâ€¦'}
-   if(label)label.textContent='Adicionandoâ€¦';
+   if(dialog){dialog.querySelectorAll('button').forEach(function(b){b.disabled=true});dialog.querySelector('.lf-cp-add').textContent='Adicionando…'}
+   if(label)label.textContent='Adicionando…';
    /* A normal native POST opens the real cart and keeps server-side stock
       validation, discounts and the platform's submit hooks. */
    form.requestSubmit(submitter);
   }
   if(!decant&&variants.length===1&&available(variants[0])){submit(variants[0]);return}
   var d=modal(LF.cleanName(title).name),content=d.querySelector('.lf-cp-content'),selected=null;
-  content.innerHTML='<p class="lf-cp-prompt">'+(decant?'Escolha o volume':'Escolha uma opÃ§Ã£o')+'</p><div class="lf-cp-options" role="group" aria-label="'+(decant?'Volume':'OpÃ§Ãµes do produto')+'"></div><p class="lf-cp-price" aria-live="polite">Selecione uma opÃ§Ã£o para continuar.</p><button type="button" class="lf-cp-add" disabled>Adicionar Ã  sacola</button><a class="lf-cp-details" href="'+LF.esc(url.href)+'">Ver detalhes do produto</a>';
+  content.innerHTML='<p class="lf-cp-prompt">'+(decant?'Escolha o volume':'Escolha uma opção')+'</p><div class="lf-cp-options" role="group" aria-label="'+(decant?'Volume':'Opções do produto')+'"></div><p class="lf-cp-price" aria-live="polite">Selecione uma opção para continuar.</p><button type="button" class="lf-cp-add" disabled>Adicionar à sacola</button><a class="lf-cp-details" href="'+LF.esc(url.href)+'">Ver detalhes do produto</a>';
   var options=content.querySelector('.lf-cp-options'),price=content.querySelector('.lf-cp-price'),add=content.querySelector('.lf-cp-add');
   variants.forEach(function(v){
    var b=document.createElement('button');b.type='button';b.disabled=!available(v);b.setAttribute('aria-pressed','false');
    b.innerHTML='<b>'+LF.esc(variantLabel(v))+'</b><small>'+LF.esc(available(v)?v.price_long||v.price_short||LF.brl(v.price_number):(v.contact?'Consulte no produto':'Esgotado'))+'</small>';
-   b.onclick=function(){selected=v;options.querySelectorAll('button').forEach(function(other){other.setAttribute('aria-pressed',String(other===b))});price.textContent=(v.price_long||v.price_short||LF.brl(v.price_number))+' no cartÃ£o'+(v.price_with_payment_discount_short?' Â· '+v.price_with_payment_discount_short+' no Pix':'');add.disabled=false};
+   b.onclick=function(){selected=v;options.querySelectorAll('button').forEach(function(other){other.setAttribute('aria-pressed',String(other===b))});price.textContent=(v.price_long||v.price_short||LF.brl(v.price_number))+' no cartão'+(v.price_with_payment_discount_short?' · '+v.price_with_payment_discount_short+' no Pix':'');add.disabled=false};
    options.appendChild(b);
   });
   add.onclick=function(){if(selected)submit(selected)};
