@@ -47,8 +47,16 @@ LF.cardify=function(root){LF.$$('.js-item-product',root||document).forEach(funct
  var bw=document.createElement('div');bw.className='lf-buyw';
  var link=(c.querySelector('a.item-link')||c.querySelector('a[href*="/produtos/"]'));
  if(out){c.classList.add('lf-out');var n=(nm&&nm.querySelector('.lf-nm'))?nm.querySelector('.lf-nm').textContent:'';var im=c.querySelector('.js-product-item-image-container-private, .item-image');if(im&&!im.querySelector('.lf-veil'))im.insertAdjacentHTML('beforeend','<div class="lf-veil"><span class="a">Esgotado</span><span class="b">Te avisamos quando voltar</span></div>');var wl=LF.waLink('Olá! Quero ser avisada quando o '+n+' voltar ao estoque 🤍');bw.innerHTML='<a class="lf-buy lf-notify" href="'+(wl||(link?link.getAttribute('href'):'#'))+'" target="_blank" rel="noopener">'+LF.ico.bell+'<span>Avise-me quando chegar</span></a>'}
- else{bw.innerHTML='<button type="button" class="lf-buy">'+LF.ico.bag+'<span>'+(pr&&pr.textContent.trim()?'Comprar':'Ver detalhes')+'</span></button>';bw.firstChild.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var q=c.querySelector('.js-quickshop-modal-open');if(q)q.click();else if(link)location.href=link.getAttribute('href')})}
+ else{bw.innerHTML='<button type="button" class="lf-buy">'+LF.ico.bag+'<span>'+(pr&&pr.textContent.trim()?'Comprar':'Ver detalhes')+'</span></button>'}
  desc.appendChild(bw)});LF.syncMobileRows()};
+/* Swiper duplicates cards without copying their event listeners. Resolve the
+   clicked card at event time so originals, duplicates and new cards all work. */
+LF.add('card-buy',function(){document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('button.lf-buy');if(!b||e.defaultPrevented)return;
+ var c=b.closest('.js-item-product');if(!c)return;e.preventDefault();e.stopPropagation();
+ var q=c.querySelector('.js-quickshop-modal-open'),a=c.querySelector('a.item-link')||c.querySelector('a[href*="/produtos/"]');
+ if(q)q.click();else if(a)location.href=a.getAttribute('href');
+})});
 LF.add('cards',function(){LF.cardify();[300,1200,3500].forEach(function(ms){setTimeout(LF.syncMobileRows,ms)});var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){LF.cardify()},120)}).observe(document.body,{childList:true,subtree:true});
 LF.css('lf-cards-css',
 '.lf-card{font-family:'+LF.BF+'}'+
